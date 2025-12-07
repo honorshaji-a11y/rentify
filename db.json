@@ -1,0 +1,44 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "John Doe",
+      "email": "john@example.com"
+    },
+    {
+      "id": 2,
+      "name": "Jane Smith",
+      "email": "jane@example.com"
+    }
+  ],
+  "properties": [
+    {
+      "id": 1,
+      "title": "Cozy Cottage",
+      "location": "Countryside",
+      "price": 150000
+    },
+    {
+      "id": 2,
+      "title": "Modern Apartment",
+      "location": "City Center",
+      "price": 300000
+    }
+  ],
+  "appointments": [
+    {
+      "id": 1,
+      "userId": 1,
+      "propertyId": 1,
+      "date": "2023-10-01",
+      "time": "10:00"
+    },
+    {
+      "id": 2,
+      "userId": 2,
+      "propertyId": 2,
+      "date": "2023-10-02",
+      "time": "14:00"
+    }
+  ]
+}
