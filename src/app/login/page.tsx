@@ -104,7 +104,7 @@ export default function LoginPage() {
         </form>
 
         <p className="mt-6 text-center text-gray-600">
-          Don't have an account?{' '}
+          Don&apos;t have an account?{' '}
           <Link href="/register" className="text-primary-600 hover:text-primary-700 font-semibold">
             Register here
           </Link>
@@ -112,9 +112,9 @@ export default function LoginPage() {
 
         <div className="mt-8 p-4 bg-gray-50 rounded">
           <p className="text-sm text-gray-600 font-semibold mb-2">Demo Accounts:</p>
-          <p className="text-xs text-gray-600">Admin: admin@rentify.com / admin123</p>
-          <p className="text-xs text-gray-600">Owner: owner@example.com / owner123</p>
-          <p className="text-xs text-gray-600">Tenant: tenant@example.com / tenant123</p>
+          <p className="text-xs text-gray-600">Admin: admin1@rentify.com / admin123</p>
+          <p className="text-xs text-gray-600">Owner: owner4@rentify.com / owner123</p>
+          <p className="text-xs text-gray-600">Tenant: tenant8@example.com / tenant123</p>
         </div>
       </div>
     </div>

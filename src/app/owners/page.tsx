@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -30,15 +30,7 @@ export default function OwnerDashboard() {
     amenities: '',
   });
 
-  useEffect(() => {
-    if (!isAuthenticated || user?.role !== 'owner') {
-      router.push('/login');
-      return;
-    }
-    fetchOwnerData();
-  }, [isAuthenticated, user, router]);
-
-  const fetchOwnerData = async () => {
+  const fetchOwnerData = useCallback(async () => {
     try {
       setLoading(true);
       const [propertiesRes, appointmentsRes] = await Promise.all([
@@ -52,7 +44,15 @@ export default function OwnerDashboard() {
       console.error('Error fetching owner data:', error);
       setLoading(false);
     }
-  };
+  }, [user]);
+
+  useEffect(() => {
+    if (!isAuthenticated || user?.role !== 'owner') {
+      router.push('/login');
+      return;
+    }
+    fetchOwnerData();
+  }, [isAuthenticated, user, router, fetchOwnerData]);
 
   const handleAddProperty = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -354,7 +354,7 @@ export default function OwnerDashboard() {
           </div>
         ) : (
           <p className="text-gray-600 text-center py-8">
-            No properties yet. Click "Add Property" to list your first property.
+            No properties yet. Click &quot;Add Property&quot; to list your first property.
           </p>
         )}
       </div>

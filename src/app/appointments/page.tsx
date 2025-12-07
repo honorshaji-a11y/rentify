@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAppSelector } from '@/redux/hooks';
 import { appointmentsApi, propertiesApi } from '@/lib/api';
@@ -14,15 +14,7 @@ export default function AppointmentsPage() {
   const [properties, setProperties] = useState<Property[]>([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    if (!isAuthenticated || user?.role !== 'tenant') {
-      router.push('/login');
-      return;
-    }
-    fetchAppointments();
-  }, [isAuthenticated, user, router]);
-
-  const fetchAppointments = async () => {
+  const fetchAppointments = useCallback(async () => {
     try {
       setLoading(true);
       const [appointmentsRes, propertiesRes] = await Promise.all([
@@ -36,7 +28,15 @@ export default function AppointmentsPage() {
       console.error('Error fetching appointments:', error);
       setLoading(false);
     }
-  };
+  }, [user]);
+
+  useEffect(() => {
+    if (!isAuthenticated || user?.role !== 'tenant') {
+      router.push('/login');
+      return;
+    }
+    fetchAppointments();
+  }, [isAuthenticated, user, router, fetchAppointments]);
 
   const handleCancelAppointment = async (appointmentId: string) => {
     if (confirm('Are you sure you want to cancel this appointment?')) {
@@ -141,7 +141,7 @@ export default function AppointmentsPage() {
         </div>
       ) : (
         <div className="bg-white rounded-lg shadow-md p-12 text-center">
-          <p className="text-gray-600 text-lg mb-6">You haven't booked any appointments yet.</p>
+          <p className="text-gray-600 text-lg mb-6">You haven&apos;t booked any appointments yet.</p>
           <button
             onClick={() => router.push('/properties')}
             className="btn-primary"
